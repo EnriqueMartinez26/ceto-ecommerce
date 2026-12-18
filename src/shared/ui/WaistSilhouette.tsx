@@ -1,9 +1,39 @@
 type WaistSilhouetteProps = {
-  variant: "hero" | "signature";
+  variant: "hero" | "signature" | "ribbon";
   className?: string;
 };
 
 export function WaistSilhouette({ variant, className }: WaistSilhouetteProps) {
+  if (variant === "ribbon") {
+    return (
+      <svg
+        className={className}
+        viewBox="0 0 1200 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+        role="presentation"
+      >
+        <path
+          d="M-20 96C180 18 390 108 640 52C860 4 1030 74 1220 22"
+          stroke="#F36B9B"
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeOpacity="0.55"
+        />
+        <path
+          d="M40 108C260 46 470 110 720 62C920 24 1070 84 1220 40"
+          stroke="#A31250"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeOpacity="0.45"
+        />
+      </svg>
+    );
+  }
+
   if (variant === "signature") {
     return (
       <svg
@@ -48,13 +78,11 @@ export function WaistSilhouette({ variant, className }: WaistSilhouetteProps) {
       focusable="false"
       role="presentation"
     >
-      {/* Three-quarter natural waist silhouette bleeding cleanly from top edge to bottom edge */}
       <path
         d="M142 0C148 48 144 98 124 146C106 188 76 228 84 292C88 320 96 342 104 360H234C244 334 252 302 244 260C236 218 206 184 202 146C198 106 218 54 238 0H142Z"
         fill="#FFC1D5"
         fillOpacity="0.68"
       />
-      {/* Natural back-lumbar-to-hip curve */}
       <path
         d="M142 0C148 48 144 98 124 146C106 188 76 228 84 292C88 320 96 342 104 360"
         stroke="#321425"
@@ -62,7 +90,6 @@ export function WaistSilhouette({ variant, className }: WaistSilhouetteProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Three-quarter front rib-waist-hip curve */}
       <path
         d="M238 0C218 54 198 106 202 146C206 184 236 218 244 260C252 302 244 334 234 360"
         stroke="#321425"
@@ -70,7 +97,6 @@ export function WaistSilhouette({ variant, className }: WaistSilhouetteProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Natural kinetic motion sweep */}
       <path
         d="M258 84C274 146 274 218 256 294"
         stroke="#A31250"

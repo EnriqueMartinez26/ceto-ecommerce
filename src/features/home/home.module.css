@@ -6,9 +6,48 @@
 
 /* Hero */
 .hero {
+  position: relative;
+  overflow: hidden;
   background: var(--hero-pink);
   border-bottom: 1px solid var(--border-soft);
-  padding-block: clamp(24px, 4vw, 52px) clamp(26px, 4.5vw, 56px);
+  padding-block: clamp(20px, 3.5vw, 56px) clamp(24px, 4vw, 60px);
+}
+
+.heroBackdrop {
+  display: none;
+}
+
+.heroBackdropImage,
+.heroMobileImage {
+  object-fit: cover;
+  object-position: 82% 8%;
+}
+
+.heroBackdropScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(255 193 213 / 95%) 0%,
+    rgb(255 193 213 / 84%) 42%,
+    rgb(255 193 213 / 26%) 62%,
+    rgb(255 193 213 / 0%) 80%
+  );
+}
+
+.heroRibbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 74px;
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
 }
 
 .heroCopy {
@@ -99,24 +138,23 @@
   color: var(--brand-hover);
 }
 
-.heroVisual {
+.heroMobileVisual {
   grid-column: 1 / -1;
   position: relative;
-  height: 184px;
-  border-radius: 20px 20px 20px 64px;
+  height: 176px;
+  border-radius: 18px 18px 18px 52px;
   background: var(--pink-expressive);
   overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
+  border: 1px solid rgb(50 20 37 / 10%);
 }
 
-.heroSilhouette {
-  position: relative;
-  display: block;
-  height: 100%;
-  width: auto;
-  flex-shrink: 0;
+.heroMobileRibbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44px;
   pointer-events: none;
 }
 
@@ -164,6 +202,24 @@
   background: var(--surface);
   border-top: 1px solid var(--border-soft);
   border-bottom: 1px solid var(--border-soft);
+}
+
+.howToHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8);
+}
+
+.howToLineArt {
+  display: none;
+}
+
+.howToLineArtImage {
+  display: block;
+  width: 120px;
+  height: auto;
+  object-fit: contain;
 }
 
 .stepsList {
@@ -292,16 +348,27 @@
 }
 
 @media (min-width: 768px) {
+  .hero {
+    min-height: clamp(390px, 42vw, 490px);
+    display: flex;
+    align-items: center;
+  }
+
+  .heroBackdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .heroMobileVisual {
+    display: none;
+  }
+
   .heroCopy {
     grid-column: 1 / span 7;
     padding-right: var(--s4);
-  }
-
-  .heroVisual {
-    grid-column: 8 / span 5;
-    height: clamp(270px, 34vw, 390px);
-    border-radius: 24px 24px 24px 80px;
-    justify-content: center;
   }
 
   .stepsList {
@@ -317,13 +384,21 @@
 }
 
 @media (min-width: 1024px) {
+  .hero {
+    min-height: clamp(460px, 43vw, 560px);
+  }
+
   .heroCopy {
+    grid-column: 1 / span 6;
     padding-right: var(--s6);
   }
 
-  .heroVisual {
-    height: clamp(320px, 32vw, 400px);
-    border-radius: 28px 28px 28px 96px;
-    justify-content: center;
+  .heroBackdropImage {
+    object-position: 86% 2%;
+  }
+
+  .howToLineArt {
+    display: block;
+    flex-shrink: 0;
   }
 }

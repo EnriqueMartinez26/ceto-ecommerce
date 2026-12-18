@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import layout from "./layout.module.css";
-import { WaistSilhouette } from "./WaistSilhouette";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -9,7 +9,15 @@ export function SiteFooter() {
       <div className={layout.container}>
         <div className={styles.topRow}>
           <div className={styles.brandBlock}>
-            <WaistSilhouette variant="signature" className={styles.signatureMark} />
+            <Image
+              src="/images/brand/isotipo-cintura.png"
+              alt=""
+              width={44}
+              height={44}
+              loading="eager"
+              className={styles.signatureMark}
+              aria-hidden="true"
+            />
             <div>
               <p className={styles.brandTitle}>Mejor Vida Ceto</p>
               <p className={styles.brandTagline}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CartLink } from "@/shared/cart";
 import styles from "./SiteHeader.module.css";
@@ -104,6 +105,15 @@ export function SiteHeader({ activeRoute }: SiteHeaderProps) {
           </button>
 
           <Link className={styles.brand} href="/" aria-label="Mejor Vida Ceto, inicio">
+            <Image
+              src="/images/brand/isotipo-cintura.png"
+              alt=""
+              width={32}
+              height={32}
+              className={styles.brandMark}
+              aria-hidden="true"
+              priority
+            />
             <span>
               Mejor Vida <span className={styles.brandAccent}>Ceto</span>
             </span>

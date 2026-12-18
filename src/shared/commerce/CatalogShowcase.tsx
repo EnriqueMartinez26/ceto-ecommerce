@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/shared/cart";
 import { formatArsMinor } from "@/shared/format/ars";
+import { WaistSilhouette } from "@/shared/ui";
 import type { CatalogProduct, CatalogVariant, CommercialStatus } from "./catalog-types";
 import styles from "./CatalogShowcase.module.css";
 
@@ -131,6 +132,7 @@ function ProductCard({
           <p className={styles.visualMeta}>
             Córdoba Capital con Uber Moto y envíos al resto del país por Correo Argentino.
           </p>
+          <WaistSilhouette variant="ribbon" className={styles.featuredRibbon} />
         </aside>
       ) : null}
 

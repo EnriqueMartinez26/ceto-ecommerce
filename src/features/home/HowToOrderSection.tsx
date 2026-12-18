@@ -1,3 +1,4 @@
+import Image from "next/image";
 import layout from "@/shared/ui/layout.module.css";
 import styles from "./home.module.css";
 
@@ -26,13 +27,24 @@ export function HowToOrderSection() {
   return (
     <section className={styles.howToOrderSection} id="como-pedir" aria-labelledby="como-pedir-heading">
       <div className={layout.container}>
-        <div className={styles.sectionHeader}>
-          <h2 id="como-pedir-heading" className={styles.sectionTitle}>
-            Cómo pedir
-          </h2>
-          <p className={styles.sectionLead}>
-            Armás tu selección acá y cerrás el envío y el pago directamente por WhatsApp.
-          </p>
+        <div className={styles.howToHeaderRow}>
+          <div className={styles.sectionHeader}>
+            <h2 id="como-pedir-heading" className={styles.sectionTitle}>
+              Cómo pedir
+            </h2>
+            <p className={styles.sectionLead}>
+              Armás tu selección acá y cerrás el envío y el pago directamente por WhatsApp.
+            </p>
+          </div>
+          <div className={styles.howToLineArt} aria-hidden="true">
+            <Image
+              src="/images/brand/silueta-trazo.png"
+              alt=""
+              width={132}
+              height={198}
+              className={styles.howToLineArtImage}
+            />
+          </div>
         </div>
 
         <ol className={styles.stepsList}>

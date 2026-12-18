@@ -118,9 +118,29 @@ async function runPublicChecks(browser) {
     const prodRect = await page.locator("#productos").boundingBox();
     assert.ok(prodRect && prodRect.y < 844, `Expected #productos to start inside 390x844 viewport, got y=${prodRect?.y}`);
 
-    // Waist silhouette SVG must render with real size
-    const svgBox = await page.locator("#inicio svg[role='presentation']").first().boundingBox();
-    assert.ok(svgBox && svgBox.width >= 80 && svgBox.height >= 100, `Waist silhouette missing/collapsed: ${JSON.stringify(svgBox)}`);
+    // Brand isotipo in header/footer, panoramic hero photo, and pink curve ribbon must load cleanly
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const brandAssets = await page.evaluate(() => {
+      const headerImg = document.querySelector("header img");
+      const footerImg = document.querySelector("footer img");
+      const heroImgs = [...document.querySelectorAll("#inicio img")];
+      const loadedHeroImg = heroImgs.some((img) => {
+        const rect = img.getBoundingClientRect();
+        return img.complete && img.naturalWidth > 0 && rect.width > 80 && rect.height > 80;
+      });
+      const ribbon = document.querySelector("#inicio svg[role='presentation']");
+      return {
+        headerOk: Boolean(headerImg?.complete && headerImg.naturalWidth > 0),
+        footerOk: Boolean(footerImg?.complete && footerImg.naturalWidth > 0),
+        heroOk: loadedHeroImg,
+        ribbonOk: Boolean(ribbon),
+      };
+    });
+    assert.ok(
+      brandAssets.headerOk && brandAssets.footerOk && brandAssets.heroOk && brandAssets.ribbonOk,
+      `Brand assets check failed: ${JSON.stringify(brandAssets)}`,
+    );
 
     // Check axe on /, /productos, /productos/ceto-bhb, /carrito, and 404
     await runAxe(page, "public / (390)");
