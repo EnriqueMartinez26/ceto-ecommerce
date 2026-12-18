@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "test:frontend": "node --test tests/frontend/catalog-response.test.mjs tests/frontend/accessibility-colors.test.mjs tests/frontend/cart-model.test.mjs",
+    "test:frontend": "node --test tests/frontend/catalog-response.test.mjs tests/frontend/accessibility-colors.test.mjs tests/frontend/cart-model.test.mjs tests/frontend/whatsapp.test.mjs",
     "lint": "eslint && npm run architecture:frontend",
     "architecture:frontend": "node scripts/verify-frontend-architecture.mjs --self-test"
   },
@@ -20,8 +20,10 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
+    "playwright-core": "^1.66.1",
     "postcss": "^8.5.23",
     "tailwindcss": "^4",
     "typescript": "^5"
