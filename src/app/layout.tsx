@@ -1,27 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Roboto_Condensed } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { CartProvider } from "@/shared/cart";
 import "./globals.css";
 
-const uiFont = Roboto_Condensed({
+const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-roboto-condensed",
+  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
 });
 
-const bodyFont = Inter({
+const bodyFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
-  title: "Mejor Vida Ceto | Información en revisión",
+  title: "Mejor Vida Ceto · Tienda",
   description:
-    "Conocé la propuesta de Mejor Vida Ceto. La información del producto y las condiciones comerciales están en revisión.",
+    "Elegí los productos, revisá tu pedido y coordiná el envío por WhatsApp.",
   applicationName: "Mejor Vida Ceto",
   openGraph: {
-    title: "Mejor Vida Ceto | Información en revisión",
+    title: "Mejor Vida Ceto · Tienda",
     description:
-      "Conocé la propuesta de Mejor Vida Ceto. La información del producto y las condiciones comerciales están en revisión.",
+      "Elegí los productos, revisá tu pedido y coordiná el envío por WhatsApp.",
     locale: "es_AR",
     type: "website",
   },
@@ -30,12 +32,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fbf8f1",
+  viewportFit: "cover",
+  themeColor: "#FFF6F8",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-AR" className={`${uiFont.variable} ${bodyFont.variable}`}>
+    <html lang="es-AR" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
         <CartProvider>{children}</CartProvider>
       </body>

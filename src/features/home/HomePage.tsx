@@ -1,36 +1,62 @@
+import { Suspense } from "react";
+import { CatalogShowcase } from "@/shared/commerce";
+import { getServerStoreConfig } from "@/shared/commerce/server-catalog";
+import { SiteFooter, SiteHeader } from "@/shared/ui";
+import layout from "@/shared/ui/layout.module.css";
+import { FaqSection } from "./FaqSection";
+import { HeroSection } from "./HeroSection";
+import { HowToOrderSection } from "./HowToOrderSection";
 import styles from "./home.module.css";
-import { HeroSection } from "./hero-section";
-import { RevealBehavior } from "./reveal-behavior";
-import { SiteHeader } from "./site-header";
-import { ProductPreviewSection } from "./product-preview-section";
-import {
-  FaqSection,
-  OfferBand,
-  PlanSection,
-  ProductInformationSection,
-  SiteFooter,
-} from "./sections";
+
+async function HomeCatalogSection() {
+  const storeConfig = await getServerStoreConfig();
+  return <CatalogShowcase products={storeConfig.products} headingLevel="h3" />;
+}
 
 export function HomePage() {
   return (
     <div className={styles.home}>
-      <RevealBehavior>
-        <>
-          <a className="skip-link" href="#main-content">Saltar al contenido principal</a>
-          <SiteHeader />
+      <a className="skip-link" href="#main-content">
+        Saltar al contenido principal
+      </a>
 
-          <main id="main-content" tabIndex={-1}>
-            <HeroSection />
-            <OfferBand />
-            <ProductPreviewSection />
-            <PlanSection />
-            <ProductInformationSection />
-            <FaqSection />
-          </main>
+      <SiteHeader activeRoute="home" />
 
-          <SiteFooter />
-        </>
-      </RevealBehavior>
+      <main id="main-content" tabIndex={-1}>
+        <HeroSection />
+
+        <section
+          id="productos"
+          className={styles.catalogSection}
+          aria-labelledby="productos-heading"
+        >
+          <div className={layout.container}>
+            <div className={styles.sectionHeader}>
+              <h2 id="productos-heading" className={styles.sectionTitle}>
+                Productos
+              </h2>
+              <p className={styles.sectionLead}>
+                Elegí presentación y cantidad, o consultá disponibilidad antes de enviar tu pedido.
+              </p>
+            </div>
+
+            <Suspense
+              fallback={
+                <p className={styles.catalogLoading}>
+                  Cargando catálogo disponible…
+                </p>
+              }
+            >
+              <HomeCatalogSection />
+            </Suspense>
+          </div>
+        </section>
+
+        <HowToOrderSection />
+        <FaqSection />
+      </main>
+
+      <SiteFooter />
     </div>
   );
 }
