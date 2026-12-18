@@ -204,34 +204,36 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
-.howToHeaderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s8);
-}
-
-.howToLineArt {
-  display: none;
-}
-
-.howToLineArtImage {
-  display: block;
-  width: 120px;
-  height: auto;
-  object-fit: contain;
-}
-
 .stepsList {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--s6);
+  gap: var(--s8);
 }
 
 .stepItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepIllustrationWrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  height: 168px;
+}
+
+.stepIllustration {
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.stepMeta {
   padding-top: var(--s4);
   border-top: 2px solid var(--ink);
 }
@@ -371,6 +373,10 @@
     padding-right: var(--s4);
   }
 
+  .stepIllustrationWrap {
+    height: 204px;
+  }
+
   .stepsList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s8);
@@ -395,10 +401,5 @@
 
   .heroBackdropImage {
     object-position: 86% 2%;
-  }
-
-  .howToLineArt {
-    display: block;
-    flex-shrink: 0;
   }
 }
