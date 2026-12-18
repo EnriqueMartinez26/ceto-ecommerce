@@ -10,7 +10,7 @@ type ProductAvailabilityProps = {
 const availabilityLabels: Record<Availability, string> = {
   IN_STOCK: "Disponible",
   LOW_STOCK: "Pocas unidades",
-  OUT_OF_STOCK: "Sin disponibilidad",
+  OUT_OF_STOCK: "Agotado",
   UNKNOWN: "Disponibilidad a confirmar",
 };
 
@@ -20,9 +20,10 @@ export function ProductAvailability({
   unavailableClassName,
   as: Element = "span",
 }: ProductAvailabilityProps) {
-  const className = availability === "IN_STOCK" || availability === "LOW_STOCK"
-    ? availableClassName
-    : unavailableClassName;
+  const className =
+    availability === "IN_STOCK" || availability === "LOW_STOCK"
+      ? availableClassName
+      : unavailableClassName;
 
   return <Element className={className}>{availabilityLabels[availability]}</Element>;
 }

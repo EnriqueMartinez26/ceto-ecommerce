@@ -10,10 +10,14 @@ type ProductHeaderProps = {
 export function ProductHeader({ backHref, backLabel }: ProductHeaderProps) {
   return (
     <header className={styles.header}>
-      <Link className={styles.brand} href="/">MEJOR VIDA <b>CETO</b></Link>
+      <Link className={styles.brand} href="/">
+        MEJOR VIDA <b className={styles.brandAccent}>CETO</b>
+      </Link>
       <div className={styles.actions}>
         <CartLink />
-        <Link className={styles.back} href={backHref}>{backLabel}</Link>
+        <Link className={styles.back} href={backHref}>
+          {backLabel}
+        </Link>
       </div>
     </header>
   );

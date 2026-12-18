@@ -5,12 +5,16 @@ import { useCart } from "./CartProvider";
 import styles from "./cart.module.css";
 
 export function CartLink() {
-  const { summary, hydrated } = useCart();
-  const count = hydrated ? summary.itemCount : 0;
+  const { itemCount, hydrated } = useCart();
+  const count = hydrated ? itemCount : 0;
+
   return (
-    <Link className={styles.cartLink} href="/carrito" aria-label={count === 0 ? "Carrito" : `Carrito, ${count} ${count === 1 ? "producto" : "productos"}`}>
-      <span aria-hidden="true">Carrito</span>
-      {count > 0 && <span className={styles.cartCount} aria-hidden="true">{count}</span>}
+    <Link className={styles.cartLink} href="/carrito">
+      <span className={styles.cartLabel}>Carrito</span>
+      <span className={styles.cartCount}>
+        {count}
+        <span className={styles.srOnly}>{count === 1 ? " producto" : " productos"}</span>
+      </span>
     </Link>
   );
 }

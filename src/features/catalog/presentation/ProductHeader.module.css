@@ -1,16 +1,79 @@
-.header { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line-soft); }
-.actions { display: flex; align-items: center; gap: 18px; }
-.actions > a { font-size: 13px; }
-.brand, .back { min-height: 44px; display: inline-flex; align-items: center; outline-offset: 3px; }
-.brand { color: var(--forest); font-family: var(--font-ui); font-size: 17px; font-weight: 800; letter-spacing: .025em; white-space: nowrap; }
-.brand b { color: var(--brand); }
-.back { gap: 8px; padding-inline: 15px; border: 1px solid var(--line-soft); border-radius: var(--radius-pill); color: var(--forest); font-family: var(--font-body); font-size: 13px; font-weight: 650; }
-.brand:focus-visible, .back:focus-visible { outline: 3px solid var(--natural-dark); }
-.back:hover, .back:focus-visible { background: var(--paper-green); }
+.header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s6);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.brand,
+.back {
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brandAccent {
+  color: var(--brand);
+  margin-left: 0.25em;
+}
+
+.back {
+  gap: var(--s2);
+  padding: 8px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.back:hover {
+  background: var(--surface-blush);
+  border-color: var(--brand);
+}
+
+.brand:focus-visible,
+.back:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
 
 @media (max-width: 600px) {
-  .header { min-height: 68px; gap: 12px; }
-  .brand { font-size: 14px; }
-  .actions { min-width: 0; flex: 1; gap: 8px; }
-  .back { max-width: calc(100% - 78px); padding-inline: 8px; font-size: 11px; white-space: nowrap; text-align: right; }
+  .header {
+    min-height: 68px;
+    gap: var(--s3);
+  }
+
+  .brand {
+    font-size: 0.9375rem;
+  }
+
+  .actions {
+    gap: var(--s2);
+  }
+
+  .back {
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
 }

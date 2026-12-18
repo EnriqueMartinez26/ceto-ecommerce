@@ -1,0 +1,431 @@
+.emptyState {
+  padding: var(--s8);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.singleWrap {
+  display: block;
+}
+
+.featuredCard {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--pink-expressive);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: var(--s6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridItem {
+  display: flex;
+}
+
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--pink-expressive);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--pink-expressive);
+    transform: translateY(-2px);
+  }
+}
+
+.featuredMedia,
+.cardMedia {
+  overflow: hidden;
+  background: var(--surface-blush);
+}
+
+.mediaImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.featuredEditorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s3);
+  padding: clamp(var(--s6), 3.5vw, var(--s8));
+  background: var(--hero-pink);
+  color: var(--ink);
+  border-right: 1px solid var(--border-soft);
+}
+
+.visualKicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-hover);
+}
+
+.visualTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.visualMeta {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: clamp(var(--s4), 3vw, var(--s6));
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.badgeAvailable {
+  background: var(--status-available-bg);
+  color: var(--status-available-ink);
+}
+
+.badgeConsult {
+  background: var(--status-consult-bg);
+  color: var(--status-consult-ink);
+}
+
+.badgeOutOfStock {
+  background: var(--status-error-bg);
+  color: var(--status-error-ink);
+}
+
+.badgeMuted {
+  background: var(--status-muted-bg);
+  color: var(--status-muted-ink);
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.featuredTitle,
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.featuredTitle {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.cardTitle {
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+}
+
+.presentation {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-xs);
+  background: var(--surface-blush);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.variantSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.variantLabel,
+.singleVariant {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.variantList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.variantButton {
+  min-height: var(--target-min);
+  padding: 8px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-ui), background var(--duration-fast) var(--ease-ui);
+}
+
+.variantButton:hover {
+  border-color: var(--brand);
+  background: var(--surface-blush);
+}
+
+.variantButtonSelected {
+  border: 2px solid var(--brand);
+  background: var(--surface-blush);
+  color: var(--brand-hover);
+  font-weight: 700;
+}
+
+.priceRow {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border-soft);
+}
+
+.priceLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.priceValue {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricePending {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+}
+
+.stepperButton {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepperButton:hover:not(:disabled) {
+  background: var(--surface-blush);
+}
+
+.stepperButton:disabled {
+  color: var(--ink-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.stepperValue {
+  min-width: 2.5ch;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.primaryButton,
+.disabledButton {
+  flex: 1 1 170px;
+  min-height: var(--target-min);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
+}
+
+.primaryButton {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.primaryButton:active {
+  background: var(--brand-active);
+}
+
+.disabledButton {
+  border: 1px solid var(--border-soft);
+  background: var(--status-muted-bg);
+  color: var(--status-muted-ink);
+  cursor: not-allowed;
+}
+
+.feedback,
+.feedbackLimit {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-xs);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.feedback {
+  background: var(--status-available-bg);
+  color: var(--status-available-ink);
+}
+
+.feedbackLimit {
+  background: var(--status-consult-bg);
+  color: var(--status-consult-ink);
+}
+
+.feedbackLink {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+}
+
+.detailLink {
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--brand);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.detailLink:hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+}
+
+.variantButton:focus-visible,
+.stepperButton:focus-visible,
+.primaryButton:focus-visible,
+.detailLink:focus-visible,
+.feedbackLink:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 767px) {
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredEditorial {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .variantButton,
+  .primaryButton {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

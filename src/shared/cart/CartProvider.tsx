@@ -1,145 +1,292 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+} from "react";
 import type { ReactNode } from "react";
 import {
-  addCartItem,
-  clearCart,
-  removeCartItem,
-  setCartItemQuantity,
-  summarizeCart,
-  type CartItemInput,
-  type CartLine,
+  addCartEntry,
+  clearCartEntries,
+  countCartItems,
+  removeCartEntry,
+  setCartEntryQuantity,
+  type CartAddInput,
+  type CartEntry,
   type CartState,
-  type CartSummary,
+  type CartUpdate,
 } from "./cart-model";
-import { CART_STORAGE_KEY, getBrowserCartStorage, parseCartStorageValue, readCart, writeCart } from "./cart-storage";
+import {
+  CART_STORAGE_KEY,
+  getBrowserCartStorage,
+  parseCartStorageValue,
+  readCart,
+  writeCart,
+} from "./cart-storage";
 import styles from "./cart.module.css";
 
-type State = { lines: CartLine[]; announcement: string };
+type PersistenceStatus = "pending" | "saved" | "unavailable";
+
+type State = {
+  entries: CartEntry[];
+  announcement: string;
+  recoveredFromCorrupt: boolean;
+  lastClearedSnapshot: CartEntry[] | null;
+  hydrated: boolean;
+  persistence: PersistenceStatus;
+};
+
 type Action =
-  | { type: "restore"; lines: CartLine[] }
-  | { type: "add"; item: CartItemInput }
-  | { type: "quantity"; id: string; quantity: number }
-  | { type: "remove"; id: string }
-  | { type: "clear" };
+  | { type: "hydrate"; entries: CartEntry[]; recoveredFromCorrupt: boolean; persistence: PersistenceStatus }
+  | { type: "restore"; entries: CartEntry[]; recoveredFromCorrupt: boolean }
+  | { type: "persistence_unavailable" }
+  | { type: "add"; item: CartAddInput }
+  | { type: "quantity"; productId: string; variantId: string; quantity: number; maxQuantity?: number; label?: string }
+  | { type: "remove"; productId: string; variantId: string; label?: string }
+  | { type: "clear" }
+  | { type: "undo_clear" }
+  | { type: "dismiss_recovery" };
 
 function reducer(state: State, action: Action): State {
-  if (action.type === "restore") return { lines: action.lines, announcement: "" };
-  const update = action.type === "add"
-    ? addCartItem(state.lines, action.item)
-    : action.type === "quantity"
-      ? setCartItemQuantity(state.lines, action.id, action.quantity)
-      : action.type === "remove"
-        ? removeCartItem(state.lines, action.id)
-        : clearCart(state.lines);
-  return { lines: update.lines, announcement: update.message };
+  if (action.type === "hydrate") {
+    return {
+      ...state,
+      entries: action.entries,
+      announcement: action.recoveredFromCorrupt
+        ? "Se recuperó tu carrito descartando datos inválidos."
+        : "",
+      recoveredFromCorrupt: action.recoveredFromCorrupt,
+      lastClearedSnapshot: null,
+      hydrated: true,
+      persistence: action.persistence,
+    };
+  }
+
+  if (action.type === "restore") {
+    return {
+      ...state,
+      entries: action.entries,
+      announcement: action.recoveredFromCorrupt
+        ? "Se recuperó tu carrito descartando datos inválidos."
+        : "",
+      recoveredFromCorrupt: action.recoveredFromCorrupt,
+      lastClearedSnapshot: null,
+    };
+  }
+
+  if (action.type === "persistence_unavailable") {
+    return state.persistence === "unavailable" ? state : { ...state, persistence: "unavailable" };
+  }
+
+  if (action.type === "dismiss_recovery") {
+    return { ...state, recoveredFromCorrupt: false };
+  }
+
+  if (action.type === "undo_clear") {
+    if (!state.lastClearedSnapshot || state.lastClearedSnapshot.length === 0) return state;
+    return {
+      ...state,
+      entries: state.lastClearedSnapshot,
+      announcement: "Se restauraron los productos en el carrito.",
+      lastClearedSnapshot: null,
+    };
+  }
+
+  if (action.type === "clear") {
+    const update = clearCartEntries(state.entries);
+    if (!update.changed) return state;
+    return {
+      ...state,
+      entries: update.entries,
+      announcement: update.message,
+      lastClearedSnapshot: [...state.entries],
+    };
+  }
+
+  const update =
+    action.type === "add"
+      ? addCartEntry(state.entries, action.item)
+      : action.type === "quantity"
+        ? setCartEntryQuantity(
+            state.entries,
+            action.productId,
+            action.variantId,
+            action.quantity,
+            action.maxQuantity,
+            action.label,
+          )
+        : removeCartEntry(state.entries, action.productId, action.variantId, action.label);
+
+  return {
+    ...state,
+    entries: update.entries,
+    announcement: update.message,
+    lastClearedSnapshot: update.changed ? null : state.lastClearedSnapshot,
+  };
 }
 
 export type CartContextValue = {
-  lines: CartState;
-  summary: CartSummary;
+  entries: CartState;
+  lineCount: number;
+  itemCount: number;
   hydrated: boolean;
-  persistence: "pending" | "saved" | "unavailable";
+  persistence: PersistenceStatus;
+  recoveredFromCorrupt: boolean;
+  canUndoEmpty: boolean;
   announcement: string;
-  addItem: (item: CartItemInput) => void;
-  setQuantity: (id: string, quantity: number) => void;
-  removeItem: (id: string) => void;
+  addItem: (item: CartAddInput) => CartUpdate;
+  setQuantity: (
+    productId: string,
+    variantId: string,
+    quantity: number,
+    maxQuantity?: number,
+    label?: string,
+  ) => void;
+  removeItem: (productId: string, variantId: string, label?: string) => void;
   emptyCart: () => void;
+  undoEmptyCart: () => void;
+  dismissRecoveryNotice: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-let cartHydrated = false;
-const hydrationListeners = new Set<() => void>();
-let cartPersistence: CartContextValue["persistence"] = "pending";
-const persistenceListeners = new Set<() => void>();
-
-function subscribeHydration(listener: () => void) {
-  hydrationListeners.add(listener);
-  return () => hydrationListeners.delete(listener);
-}
-
-function getHydrationSnapshot() {
-  return cartHydrated;
-}
-
-function getServerHydrationSnapshot() {
-  return false;
-}
-
-function subscribePersistence(listener: () => void) {
-  persistenceListeners.add(listener);
-  return () => persistenceListeners.delete(listener);
-}
-
-function getPersistenceSnapshot() {
-  return cartPersistence;
-}
-
-function getServerPersistenceSnapshot() {
-  return "pending" as const;
-}
-
-function setPersistenceStatus(status: CartContextValue["persistence"]) {
-  if (cartPersistence === status) return;
-  cartPersistence = status;
-  persistenceListeners.forEach((listener) => listener());
-}
-
-function completeCartHydration() {
-  if (cartHydrated) return;
-  cartHydrated = true;
-  hydrationListeners.forEach((listener) => listener());
-}
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, { lines: [], announcement: "" });
-  const hydrated = useSyncExternalStore(subscribeHydration, getHydrationSnapshot, getServerHydrationSnapshot);
-  const persistence = useSyncExternalStore(subscribePersistence, getPersistenceSnapshot, getServerPersistenceSnapshot);
+  const [state, dispatch] = useReducer(reducer, {
+    entries: [],
+    announcement: "",
+    recoveredFromCorrupt: false,
+    lastClearedSnapshot: null,
+    hydrated: false,
+    persistence: "pending",
+  });
+  const entriesRef = useRef<CartEntry[]>(state.entries);
+
+  useEffect(() => {
+    entriesRef.current = state.entries;
+  }, [state.entries]);
 
   useEffect(() => {
     const storage = getBrowserCartStorage();
-    if (storage) dispatch({ type: "restore", lines: readCart(storage) });
-    completeCartHydration();
+    if (!storage) {
+      dispatch({
+        type: "hydrate",
+        entries: [],
+        recoveredFromCorrupt: false,
+        persistence: "unavailable",
+      });
+      return;
+    }
+
+    const readResult = readCart(storage);
+    const canWrite = readResult.storageAvailable && writeCart(storage, readResult.entries);
+    entriesRef.current = readResult.entries;
+    dispatch({
+      type: "hydrate",
+      entries: readResult.entries,
+      recoveredFromCorrupt: readResult.recoveredFromCorrupt,
+      persistence: canWrite ? "saved" : "unavailable",
+    });
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!state.hydrated) return;
     const storage = getBrowserCartStorage();
-    setPersistenceStatus(storage && writeCart(storage, state.lines) ? "saved" : "unavailable");
-  }, [hydrated, state.lines]);
+    if (!storage || !writeCart(storage, state.entries)) {
+      dispatch({ type: "persistence_unavailable" });
+    }
+  }, [state.hydrated, state.entries]);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!state.hydrated) return;
     const syncFromOtherTab = (event: StorageEvent) => {
       if (event.key !== null && event.key !== CART_STORAGE_KEY) return;
-      dispatch({ type: "restore", lines: parseCartStorageValue(event.key === null ? null : event.newValue) });
+      const parsed = parseCartStorageValue(event.key === null ? null : event.newValue);
+      entriesRef.current = parsed.entries;
+      dispatch({
+        type: "restore",
+        entries: parsed.entries,
+        recoveredFromCorrupt: parsed.recoveredFromCorrupt,
+      });
     };
     window.addEventListener("storage", syncFromOtherTab);
     return () => window.removeEventListener("storage", syncFromOtherTab);
-  }, [hydrated]);
+  }, [state.hydrated]);
 
-  const addItem = useCallback((item: CartItemInput) => dispatch({ type: "add", item }), []);
-  const setQuantity = useCallback((id: string, quantity: number) => dispatch({ type: "quantity", id, quantity }), []);
-  const removeItem = useCallback((id: string) => dispatch({ type: "remove", id }), []);
-  const emptyCart = useCallback(() => dispatch({ type: "clear" }), []);
-  const summary = useMemo(() => summarizeCart(state.lines), [state.lines]);
-  const value = useMemo<CartContextValue>(() => ({
-    lines: state.lines,
-    summary,
-    hydrated,
-    persistence,
-    announcement: state.announcement,
-    addItem,
-    setQuantity,
-    removeItem,
-    emptyCart,
-  }), [state, summary, hydrated, persistence, addItem, setQuantity, removeItem, emptyCart]);
+  const addItem = useCallback((item: CartAddInput): CartUpdate => {
+    const update = addCartEntry(entriesRef.current, item);
+    entriesRef.current = update.entries;
+    dispatch({ type: "add", item });
+    return update;
+  }, []);
+
+  const setQuantity = useCallback(
+    (productId: string, variantId: string, quantity: number, maxQuantity?: number, label?: string) => {
+      const update = setCartEntryQuantity(entriesRef.current, productId, variantId, quantity, maxQuantity, label);
+      entriesRef.current = update.entries;
+      dispatch({ type: "quantity", productId, variantId, quantity, maxQuantity, label });
+    },
+    [],
+  );
+
+  const removeItem = useCallback(
+    (productId: string, variantId: string, label?: string) => {
+      const update = removeCartEntry(entriesRef.current, productId, variantId, label);
+      entriesRef.current = update.entries;
+      dispatch({ type: "remove", productId, variantId, label });
+    },
+    [],
+  );
+
+  const emptyCart = useCallback(() => {
+    entriesRef.current = [];
+    dispatch({ type: "clear" });
+  }, []);
+
+  const undoEmptyCart = useCallback(() => dispatch({ type: "undo_clear" }), []);
+  const dismissRecoveryNotice = useCallback(() => dispatch({ type: "dismiss_recovery" }), []);
+
+  const itemCount = useMemo(() => countCartItems(state.entries), [state.entries]);
+
+  const value = useMemo<CartContextValue>(
+    () => ({
+      entries: state.entries,
+      lineCount: state.entries.length,
+      itemCount,
+      hydrated: state.hydrated,
+      persistence: state.persistence,
+      recoveredFromCorrupt: state.recoveredFromCorrupt,
+      canUndoEmpty: state.lastClearedSnapshot !== null && state.lastClearedSnapshot.length > 0,
+      announcement: state.announcement,
+      addItem,
+      setQuantity,
+      removeItem,
+      emptyCart,
+      undoEmptyCart,
+      dismissRecoveryNotice,
+    }),
+    [
+      state,
+      itemCount,
+      addItem,
+      setQuantity,
+      removeItem,
+      emptyCart,
+      undoEmptyCart,
+      dismissRecoveryNotice,
+    ],
+  );
 
   return (
     <CartContext.Provider value={value}>
       {children}
-      <span className={styles.srOnly} aria-live="polite" aria-atomic="true">{state.announcement}</span>
+      <span className={styles.srOnly} aria-live="polite" aria-atomic="true">
+        {state.announcement}
+      </span>
     </CartContext.Provider>
   );
 }

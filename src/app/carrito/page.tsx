@@ -1,1 +1,1 @@
-export { CartView as default } from "@/features/cart";
+export { CartPage as default } from "@/features/cart";

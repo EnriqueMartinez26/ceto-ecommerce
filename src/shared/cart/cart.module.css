@@ -1,11 +1,29 @@
 .cartLink {
+  min-width: var(--target-min);
   min-height: var(--target-min);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--s2);
-  color: var(--forest);
+  padding: 6px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
   font-weight: 700;
-  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui);
+}
+
+.cartLink:hover {
+  border-color: var(--brand);
+  background: var(--surface-blush);
+}
+
+.cartLabel {
+  line-height: 1;
 }
 
 .cartCount {
@@ -13,11 +31,13 @@
   min-height: 24px;
   display: inline-grid;
   place-items: center;
-  padding: 0 5px;
+  padding: 0 6px;
   border-radius: var(--radius-pill);
   background: var(--brand);
-  color: #fff;
-  font-size: .8rem;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .srOnly {
