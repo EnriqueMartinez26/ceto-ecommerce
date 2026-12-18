@@ -8,10 +8,11 @@ export function HeroSection() {
     <section className={styles.hero} id="inicio" aria-labelledby="hero-title">
       <div className={styles.heroBackdrop} aria-hidden="true">
         <Image
-          src="/images/brand/hero-panoramica.jpg"
+          src="/images/brand/hero-panoramica.png"
           alt=""
           fill
           priority
+          quality={95}
           sizes="100vw"
           className={styles.heroBackdropImage}
         />
@@ -40,10 +41,11 @@ export function HeroSection() {
 
         <div className={styles.heroMobileVisual} aria-hidden="true">
           <Image
-            src="/images/brand/hero-panoramica.jpg"
+            src="/images/brand/hero-panoramica.png"
             alt=""
             fill
             priority
+            quality={95}
             sizes="(max-width: 767px) 100vw, 1px"
             className={styles.heroMobileImage}
           />
