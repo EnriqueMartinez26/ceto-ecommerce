@@ -1,0 +1,113 @@
+{
+  "brandName": "Mejor Vida Ceto",
+  "currency": "ARS",
+  "locale": "es-AR",
+  "whatsappNumber": "5493510000000",
+  "shippingSummary": "Córdoba Capital (Uber Moto) o Resto del país (Correo Argentino). El costo y la entrega se coordinan por WhatsApp.",
+  "products": [
+    {
+      "id": "ceto-bhb",
+      "slug": "ceto-bhb",
+      "name": "Ceto BHB",
+      "subtitle": "Suplemento dietario",
+      "presentation": "Cápsulas",
+      "description": "Suplemento en cápsulas disponible en presentación individual y pack doble.",
+      "image": null,
+      "ingredients": "Consultar rótulo vigente al momento de recibir el producto.",
+      "usage": "Seguir las indicaciones del rótulo vigente.",
+      "notice": null,
+      "variants": [
+        {
+          "id": "ceto-bhb-60",
+          "name": "Frasco 60 cápsulas",
+          "presentation": "60 cápsulas",
+          "priceMinor": 1000000,
+          "commercialStatus": "available",
+          "maxQuantity": 10
+        },
+        {
+          "id": "ceto-bhb-120",
+          "name": "Pack doble 120 cápsulas",
+          "presentation": "2 frascos × 60 cápsulas",
+          "priceMinor": 1850000,
+          "commercialStatus": "available",
+          "maxQuantity": 5
+        },
+        {
+          "id": "ceto-bhb-especial",
+          "name": "Edición especial",
+          "presentation": "Edición limitada",
+          "priceMinor": 1200000,
+          "commercialStatus": "out_of_stock",
+          "maxQuantity": 0
+        }
+      ]
+    },
+    {
+      "id": "botella-deportiva-ceto",
+      "slug": "botella-deportiva-ceto",
+      "name": "Botella deportiva Ceto",
+      "subtitle": "Accesorio de hidratación",
+      "presentation": "750 ml",
+      "description": "Botella reutilizable liviana para acompañar tu rutina diaria.",
+      "image": null,
+      "ingredients": null,
+      "usage": "Lavar antes del primer uso.",
+      "notice": null,
+      "variants": [
+        {
+          "id": "botella-750-rosa",
+          "name": "750 ml rosa",
+          "presentation": "Capacidad 750 ml",
+          "priceMinor": 450000,
+          "commercialStatus": "available",
+          "maxQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "plan-personalizado",
+      "slug": "plan-personalizado",
+      "name": "Plan personalizado",
+      "subtitle": "Orientación y seguimiento",
+      "presentation": "Modalidad a coordinar",
+      "description": "Acompañamiento inicial con consulta previa de alcance, horarios y cotización por WhatsApp.",
+      "image": null,
+      "ingredients": null,
+      "usage": null,
+      "notice": "Requiere cotización previa por WhatsApp.",
+      "variants": [
+        {
+          "id": "plan-inicial",
+          "name": "Acompañamiento inicial",
+          "presentation": "Sesión de inicio",
+          "priceMinor": null,
+          "commercialStatus": "inquiry_only",
+          "maxQuantity": 3
+        }
+      ]
+    },
+    {
+      "id": "lanzamiento-proximo",
+      "slug": "lanzamiento-proximo",
+      "name": "Lanzamiento próximo",
+      "subtitle": "Ficha en preparación",
+      "presentation": "Edición en revisión",
+      "description": "Artículo en validación comercial antes de su publicación definitiva.",
+      "image": null,
+      "ingredients": null,
+      "usage": null,
+      "notice": "Próximamente: todavía no está habilitado para pedidos ni consultas.",
+      "variants": [
+        {
+          "id": "lanzamiento-revision",
+          "name": "Edición en revisión",
+          "presentation": "A confirmar",
+          "priceMinor": null,
+          "commercialStatus": "preliminary",
+          "maxQuantity": 0
+        }
+      ]
+    }
+  ]
+}

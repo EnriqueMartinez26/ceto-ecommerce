@@ -24,25 +24,35 @@ function contrastRatio(foreground, background) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-test("semantic text colors meet WCAG AA on their assigned surfaces", () => {
+test("semantic text colors meet WCAG 2.2 AA on their assigned pink surfaces", () => {
   const white = colorToken("surface");
+  const bgMain = colorToken("bg-main");
+  const surfaceBlush = colorToken("surface-blush");
+  const heroPink = colorToken("hero-pink");
+  const brand = colorToken("brand");
+  const brandHover = colorToken("brand-hover");
+  const brandActive = colorToken("brand-active");
+  const ink = colorToken("ink");
+  const inkMuted = colorToken("ink-muted");
+
   const pairs = [
-    [colorToken("brand"), white],
-    [colorToken("brand"), colorToken("brand-soft")],
-    [white, colorToken("brand")],
-    [white, colorToken("brand-hover")],
-    [white, colorToken("brand-active")],
-    [colorToken("brand-on-dark"), colorToken("ink")],
-    [colorToken("natural-dark"), colorToken("natural-soft")],
-    [colorToken("ink-subtle"), colorToken("bg-soft")],
-    [colorToken("ink-muted"), colorToken("disabled")],
-    [colorToken("forest"), colorToken("paper")],
-    [colorToken("forest"), colorToken("paper-green")],
-    [colorToken("ink-muted"), colorToken("paper-green")],
-    [colorToken("brand"), colorToken("paper")],
-    [white, colorToken("forest")],
-    [colorToken("brand-on-dark"), colorToken("forest-deep")],
-    [white, colorToken("forest-deep")],
+    [ink, bgMain],
+    [ink, white],
+    [ink, surfaceBlush],
+    [ink, heroPink],
+    [inkMuted, bgMain],
+    [inkMuted, white],
+    [inkMuted, surfaceBlush],
+    [brand, bgMain],
+    [brand, white],
+    [brand, surfaceBlush],
+    [white, brand],
+    [white, brandHover],
+    [white, brandActive],
+    [colorToken("status-available-ink"), colorToken("status-available-bg")],
+    [colorToken("status-consult-ink"), colorToken("status-consult-bg")],
+    [colorToken("status-muted-ink"), colorToken("status-muted-bg")],
+    [colorToken("status-error-ink"), colorToken("status-error-bg")],
   ];
 
   for (const [foreground, background] of pairs) {
@@ -53,10 +63,10 @@ test("semantic text colors meet WCAG AA on their assigned surfaces", () => {
   }
 });
 
-test("the focus ring remains distinguishable on light and dark surfaces", () => {
-  const focusColor = colorToken("natural-dark");
+test("the focus ring remains distinguishable on light pink and white surfaces", () => {
+  const focusColor = colorToken("brand");
 
-  for (const background of [colorToken("bg-main"), colorToken("ink")]) {
+  for (const background of [colorToken("bg-main"), colorToken("surface"), colorToken("surface-blush"), colorToken("hero-pink")]) {
     assert.ok(
       contrastRatio(focusColor, background) >= 3,
       `${focusColor} on ${background} must reach 3:1 for a non-text focus indicator.`,
