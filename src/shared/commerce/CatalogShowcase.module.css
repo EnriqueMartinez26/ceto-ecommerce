@@ -21,7 +21,6 @@
   grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
   overflow: hidden;
   border: 1px solid var(--border-soft);
-  border-top: 4px solid var(--pink-expressive);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -45,16 +44,14 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border-soft);
-  border-top: 4px solid var(--pink-expressive);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
+  transition: border-color var(--duration-fast) var(--ease-ui);
 }
 
 @media (hover: hover) {
   .card:hover {
-    border-color: var(--pink-expressive);
-    transform: translateY(-2px);
+    border-color: var(--brand);
   }
 }
 
@@ -209,9 +206,9 @@
 .notice {
   margin: 0;
   padding: var(--s3) var(--s4);
-  border-left: 3px solid var(--brand);
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-xs);
-  background: var(--surface-blush);
+  background: var(--bg-main);
   color: var(--ink);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -441,9 +438,5 @@
   .variantButton,
   .primaryButton {
     transition: none;
-  }
-
-  .card:hover {
-    transform: none;
   }
 }

@@ -262,7 +262,7 @@
 .note {
   margin-top: var(--s8);
   padding: var(--s4) var(--s6);
-  border-left: 3px solid var(--brand);
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-xs);
   background: var(--surface-blush);
   color: var(--ink);

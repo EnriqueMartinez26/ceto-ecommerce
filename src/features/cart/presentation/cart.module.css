@@ -75,7 +75,7 @@
   justify-content: space-between;
   gap: var(--s4);
   padding: var(--s4) var(--s6);
-  border-left: 4px solid var(--brand);
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   background: var(--surface-blush);
   color: var(--ink);
@@ -84,7 +84,7 @@
 }
 
 .alertBox {
-  border-left-color: var(--status-error-ink);
+  border-color: var(--status-error-ink);
   background: var(--status-error-bg);
   color: var(--status-error-ink);
 }

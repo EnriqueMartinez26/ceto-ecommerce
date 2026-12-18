@@ -5,8 +5,7 @@
   width: 100%;
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--border-soft);
-  background: rgb(255 246 248 / 95%);
-  backdrop-filter: blur(10px);
+  background: var(--bg-main);
 }
 
 .inner {
@@ -140,8 +139,7 @@
 }
 
 .mobileDialog::backdrop {
-  background: rgb(50 20 37 / 48%);
-  backdrop-filter: blur(3px);
+  background: rgb(50 20 37 / 52%);
 }
 
 .mobileDialogHead {
